@@ -1,0 +1,22 @@
+# VM lab-host : étage Linux des labs (voir PONT-MUSE.md et skills/env-maker/SKILL.md)
+# Hôte : Windows 16 Go, VirtualBox. lab-host : 10 Go RAM, 4 vCPU, 100 Go disque.
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.hostname = "lab-host"
+
+  # Réseau host-only : Windows joint la VM sur 192.168.56.10, jamais de pont
+  # sur une interface d'entreprise. L'accès Internet passe par le NAT par défaut.
+  config.vm.network "private_network", ip: "192.168.56.10"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "lab-host"
+    vb.memory = 10240
+    vb.cpus = 4
+    # Virtualisation imbriquée si l'hôte la laisse passer (VBS active = souvent non).
+    vb.customize ["modifyvm", :id, "--nested-hw-virt", "on"]
+  end
+
+  config.vm.disk :disk, size: "100GB", primary: true
+
+  config.vm.provision "shell", path: "provision.sh"
+end
