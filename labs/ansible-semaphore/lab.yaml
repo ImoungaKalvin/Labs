@@ -1,0 +1,48 @@
+schema_version: 1
+id: ansible-semaphore
+title: "Lab Ansible + Semaphore"
+status: requested
+spec_version: 1
+requested_by: muse
+objective: >
+  Premier test du pont Muse <-> env-maker : monter une stack Ansible pilotée
+  depuis Semaphore UI, comme la chaîne de sauvegarde de configs réseau de Kalvin
+  chez Thales, en version lab.
+level: intermédiaire
+weight: light
+host:
+  target: lab-host
+  path: ~/labs/ansible-semaphore
+resources:
+  ram_mb: 2048
+  cpu: 2
+components:
+  - name: semaphore
+    type: service
+    image: semaphoreui/semaphore:latest
+    ports: ["3000:3000"]
+    depends_on: [postgres]
+  - name: postgres
+    type: service
+    image: postgres:16
+    ports: []
+networks:
+  - name: lab-net
+    subnet: 172.30.0.0/24
+artifacts:
+  - docker-compose.yml
+  - up.sh
+  - down.sh
+  - status.sh
+  - ACCESS.md
+  - inventory.yml
+constraints:
+  - "Secrets de lab uniquement, générés aléatoirement dans .env, jamais commités"
+  - "ACCESS.md reste local à la VM, jamais commité"
+  - "Démarrage en une commande : ./up.sh"
+  - "Semaphore joignable depuis Windows via http://192.168.56.10:3000"
+  - "Export assaini env-status.json dans labs/ansible-semaphore/ du dépôt, aucun identifiant"
+steps:
+  - "Démarrer la stack et se connecter à Semaphore"
+  - "Créer le projet et l'inventaire"
+  - "Lancer un premier playbook de sauvegarde"
