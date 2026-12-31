@@ -1,0 +1,12 @@
+# Secrets de lab : ne quittent jamais la machine qui héberge le lab
+.env
+**/.env
+ACCESS.md
+**/ACCESS.md
+
+# États et artefacts locaux
+*.tfstate
+*.tfstate.*
+.terraform/
+.vagrant/
+*.log
