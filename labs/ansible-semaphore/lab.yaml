@@ -1,7 +1,7 @@
 schema_version: 1
 id: ansible-semaphore
 title: "Lab Ansible + Semaphore"
-status: requested
+status: ready
 spec_version: 1
 requested_by: muse
 objective: >

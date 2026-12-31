@@ -1,0 +1,22 @@
+{
+  "id": "ansible-semaphore",
+  "status": "ready",
+  "spec_version": 1,
+  "state": "up",
+  "services": [
+    {"name": "semaphore", "url": "http://192.168.56.10:3000", "health": "ok"},
+    {"name": "postgres", "url": null, "health": "ok"}
+  ],
+  "resources_used": {"ram_mb": 36},
+  "commands": {"start": "./up.sh", "stop": "./down.sh", "status": "./status.sh"},
+  "notes": [
+    "Commandes à lancer depuis ~/labs/ansible-semaphore sur lab-host.",
+    "Premier démarrage : environ 30 s, images déjà téléchargées.",
+    "RAM mesurée au repos ; plafond des conteneurs : 2048 Mo et 2 vCPU.",
+    "Versions : Semaphore 2.20.26 (ansible-core 2.20.12), PostgreSQL 16.16. PostgreSQL est interne à lab-net, sans port exposé.",
+    "inventory.yml à coller dans Semaphore (type Static YAML) ; le groupe network_devices est vide, aucun équipement réseau n'étant prévu dans la demande.",
+    "Projet et inventaire non créés dans Semaphore : étapes pédagogiques.",
+    "Accès testé depuis la VM sur 192.168.56.10:3000, pas depuis Windows."
+  ],
+  "built_at": "2026-12-31T01:31:46+00:00"
+}
